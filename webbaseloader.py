@@ -30,7 +30,7 @@ docs=loader.load()
 
 chain=prompt | model | parser
 
-result=chain.invoke({'question':'What product is mentioned','text':docs[0].page_content})
+result=chain.invoke({'question':'IS this product good for gaming','text':docs[0].page_content})
 
 print(result)
 
