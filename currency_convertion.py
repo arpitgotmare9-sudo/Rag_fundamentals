@@ -17,7 +17,7 @@ model=ChatGroq(
 )
 
 @tool
-def get_convetion_inputs(base_currency : str, convert_currency : str) -> dict :
+def get_convertion_inputs(base_currency : str, convert_currency : str) -> float :
     """
   This function fetches the currency conversion factor between a given base currency and a target currency
   """
@@ -28,5 +28,13 @@ def get_convetion_inputs(base_currency : str, convert_currency : str) -> dict :
 
     return response.json()
 
-print(get_convetion_inputs.invoke({'base_currency':'USD','convert_currency':'INR'}))
+@tool
+def convert(base_currency_value : int , Convertion_rate : float) ->float :
+    """
+  given a currency conversion rate this function calculates the target currency value from a given base currency value
+  """
+    return base_currency_value * Convertion_rate
+
+#print(get_convertion_inputs.invoke({'base_currency':'USD','convert_currency':'INR'}))
+print(convert.invoke({'base_currency_value':10,'Convertion_rate':92.5984}))
 
