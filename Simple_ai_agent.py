@@ -17,4 +17,20 @@ model=ChatGroq(
 search_tool=DuckDuckGoSearchRun()
 
 results=search_tool.invoke('Top Goal scorer of football')
-print(results)
+#print(results)
+from langchain.agents import create_agent
+
+agent=create_agent(
+
+    model=model,
+    tools=[search_tool],
+    system_prompt="You are a helpful assistant. Use the available tools to answer user questions step by step."
+)
+
+responce=agent.invoke({
+    'messages':[
+        {'role':'user','content':'Top scorer of football only the name'}
+    ]
+})
+
+print(responce["messages"][-1].content)
