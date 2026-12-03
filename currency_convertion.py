@@ -34,13 +34,13 @@ def convert(base_currency_value: int, conversion_rate: Annotated[float, Injected
     """
   given a currency conversion rate this function calculates the target currency value from a given base currency value
   """
-    return base_currency_value * convertion_rate
+    return base_currency_value * conversion_rate
 
 #print(get_convertion_inputs.invoke({'base_currency':'USD','convert_currency':'INR'}))
-#print(convert.invoke({'base_currency_value':10,'Convertion_rate':92.5984}))
+#print(convert.invoke({'base_currency_value':10,'conversion_rate':92.5984}))
 
 result=get_convertion_inputs.invoke({'base_currency':'USD','convert_currency':'INR'})
-#print(result['conversion_rate'])
+print(result)
 llm_bind=model.bind_tools([get_convertion_inputs,convert],parallel_tool_calls=True)
 
 messages=[HumanMessage('What is the conversion factor between INR and USD, and based on that can you convert 10 inr to usd')]
@@ -52,9 +52,20 @@ messages.append(ai_message)
 #print(ai_message.tool_calls)
 #print(ai_message)
 
-import json
-for tool_call in ai_message.tool_calls:
-    if tool_call['name']=='get_convertion_inputs':
-        tool_message1=get_convertion_inputs.invoke(tool_call['args'])
+# import json
+# for tool_call in ai_message.tool_calls:
+#     if tool_call['name']=='get_convertion_inputs':
+#         tool_message1=get_convertion_inputs.invoke(tool_call['args'])
         
-        convertion_rate=json.loads(tool_message1[''])
+#         conversion_rate=tool_message1['conversion_rate']
+
+#         messages.append(tool_message1)
+#     if tool_call['name']=='convet':
+
+#         tool_call['args']['conversion_rate']=conversion_rate
+        
+#         tool_message2=convert.invoke(tool_call['args'])
+        
+#         messages.append(tool_message2)
+
+# print(messages)
